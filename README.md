@@ -35,3 +35,5 @@
 首版低速绕障目标、分项预算与可选图传费用见 [ADR-0002](docs/adr/0002-autonomy-budget.md)。
 
 扩展版架构、性能目标、故障测试与累计预算见 [ADR-0003](docs/adr/0003-elrs-openipc.md)。
+
+首车台架验收、采购前核对与失联保护草案见 [ADR-0004](docs/adr/0004-control-state-machine.md)。
