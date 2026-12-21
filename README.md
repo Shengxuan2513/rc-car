@@ -9,15 +9,13 @@
 
 [16207 技术档案](docs/16207-research/README.md) · [安全验收](docs/16207-research/safety.md) · [证据索引](docs/16207-research/references.md) · [独立审阅提示词](docs/16207-research/review-prompt.md)
 
-[ADR-0007](docs/adr/0007-xbox-safety.md)：仅 Xbox 驾驶，保留原厂无线；先证明异常时可撤销驱动。以下 V 编号是功能版本，执行顺序按路线图 P0–P6。
+## 三方审查后的决定
 
-## 实施顺序
+[三份报告原文与逐项处置](docs/reviews/60ec9e6/README.md) · [ADR-0008](docs/adr/0008-link-gates.md) · [实验卡](docs/reviews/60ec9e6/experiments.md)
 
-1. **V0**：拆枪控前原车试跑正常（车主确认），车端未拆。
-2. **V1**：Xbox → 手持 ESP32 → 模拟输入 → 原厂枪控 → 原厂接收机。先测电位器，再验证失联保护。
-3. **后续**：V2 独立图传，V3 车载遥测，V4 稳向，V5 测距与融合。
+**P0 首先测原厂失联、带油门重连和 Xbox 恒按报告。** 原厂无线作为基准；ELRS/CRSF 优先评估，不是采购决定。仅 Xbox 驾驶，保留车和动力。S3 初期只记录，不串入驾驶。未放行改装后带动力试验。
 
-改装方向、验收条件和暂缓采购项见 [16207 改装路线图](docs/16207-upgrade-roadmap.md)。
+[实施顺序与验收](docs/16207-upgrade-roadmap.md) · [上一版决策](docs/adr/0007-xbox-safety.md)
 
 ## 历史方案
 

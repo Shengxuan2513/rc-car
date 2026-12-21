@@ -105,3 +105,6 @@
 101. <https://www.youtube.com/watch?v=7eQICuMLXUY&t=39s> — [README.md](README.md)
 102. <https://www.youtube.com/watch?v=7eQICuMLXUY&t=44s> — [hardware-comparison.md](hardware-comparison.md)
 103. <https://www.youtube.com/watch?v=B4NmfmkZ4-w> — [hardware-comparison.md](hardware-comparison.md) · [procurement.md](procurement.md) · [README.md](README.md)
+
+
+[三方报告新增来源与原文校验](../reviews/60ec9e6/sources.md)

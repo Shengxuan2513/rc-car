@@ -1,5 +1,7 @@
 # 原板与换控决策
 
+> 更新：[ADR-0008](../adr/0008-link-gates.md) 优先。下文原厂链路为条件分支，不是采购或放行决定。
+
 保留 T3B 无线。先实测再决定片内 DAC、外置 MCP4728 或 MCP4251；扫描激励时不能直接套固定电压。芯片顶标仅为候选，详见[原板路径](../16207-oem-tx-paths.md)和[社区记录](../16207-t3b-r30-hardware.md)。[ELRS](../adr/0003-elrs-openipc.md) 需匹配发射与接收；仅实测原厂距离不足才评估，图传掉线不构成换控理由。[BotanicRC 00:44](https://www.youtube.com/watch?v=7eQICuMLXUY&t=44s) 是方向反向，不是手柄改装成功。
 
 ## 原厂精度：用同一组慢扫拆分瓶颈
