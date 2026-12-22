@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: mixed
+updated: 2026-12-22
+---
+
 # ADR-0008｜先验证撤驱和重连，再选驾驶链路
 
 状态：采纳评估顺序，尚未选定器件、采购或授权动力。替换 [ADR-0007](0007-xbox-safety.md) 的“默认原厂链路”部分；保留 Xbox 单一驾驶源、独立否决、断电维修复原、S3 初期不串入驾驶。依据：[三方处置表](../reviews/60ec9e6/README.md)。
