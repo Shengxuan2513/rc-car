@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: unverified
+updated: 2026-12-22
+---
+
 # 多传感器融合｜先提示，不承诺避障
 
 TFmini-S 中央窄束看前距，VL53L5CX 近场分区看宽度，LD19/LD06 后期看单一高度附近轮廓。IMU 与轮速辅助运动估计，独立俯拍校正地速。参见[几何盲区、供电与串扰](procurement.md)、[停车预算](../16207-boards-and-obstacles.md)和[时序](compute-budget.md)。

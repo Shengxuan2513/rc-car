@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: reference
+updated: 2026-12-22
+---
+
 # 采购参考｜2026-12-21 项目调研记录
 
 以下为历史展示价，不是下单确认。先完成 P0，未核实 SKU、尺寸、供电和独立保护前不采购。首选单颗近场台架验证；TFmini-S 加 VL53L5CX 约 ¥338–425，不含配件。备用报价 [VL53L5CX](https://item.taobao.com/item.htm?id=1107335744494) · [LD19 系列](https://item.taobao.com/item.htm?id=845060787156)。

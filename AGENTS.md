@@ -14,7 +14,7 @@
 2. [docs/16207-upgrade-roadmap.md](docs/16207-upgrade-roadmap.md) — 当前主线（P0–P5）与并行支线（A/B/C）
 3. [docs/16207-research/safety.md](docs/16207-research/safety.md) 与 [docs/reviews/60ec9e6/experiments.md](docs/reviews/60ec9e6/experiments.md) — 安全验收与 E1–E6 实验卡
 
-核心现行与主线文档顶部已标注 YAML Frontmatter（`status` / `superseded_by` / `evidence` / `updated`），其余文档可按同一规范逐步补齐；阅读前先核对状态字段。
+除 `docs/reviews/` 归档原文外，`docs/` 下全部 Markdown 文档顶部均已标注 YAML Frontmatter（`status` / `superseded_by` / `evidence` / `updated`），阅读前先核对状态字段。
 
 ## 3. 只读归档与合成数据区（默认忽略，按需查阅）
 

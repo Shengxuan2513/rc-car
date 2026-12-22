@@ -1,3 +1,10 @@
+---
+status: conditional
+superseded_by: docs/adr/0008-link-gates.md
+evidence: partial
+updated: 2026-12-22
+---
+
 # MJX 16207｜保留原厂发射板的 Xbox 改装研究
 
 > 更新：[ADR-0008](adr/0008-link-gates.md) 优先。下文原厂链路为条件分支，不是采购或放行决定。

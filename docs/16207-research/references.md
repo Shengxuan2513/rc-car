@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: reference
+updated: 2026-12-22
+---
+
 # 外部证据索引
 
 按域名排列，保留页码、时间戳和原始参数。点击文件回到引用上下文。含历史 ADR 与商品线索；收录不表示全文可访问或结论适用于本车。

@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: docs/adr/0008-link-gates.md
+evidence: unverified
+updated: 2026-12-22
+---
+
 # ADR-0001　首版优先验证 Xbox 手柄直连车端
 
 日期：2026-11-27  
