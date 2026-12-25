@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: docs/adr/0008-link-gates.md
+evidence: unverified
+updated: 2026-12-22
+---
+
 # ADR-0007｜Xbox 单一驾驶输入，故障保护独立于主控
 
 > 更新：[ADR-0008](0008-link-gates.md) 优先。下文原厂链路为条件分支，不是选型或放行决定。

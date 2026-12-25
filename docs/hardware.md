@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: factual
+updated: 2026-12-22
+---
+
 # 硬件清单
 
 | 硬件 | 型号或规格 | 数量 |

@@ -1,6 +1,13 @@
+---
+status: superseded
+superseded_by: docs/adr/0008-link-gates.md
+evidence: factual
+updated: 2026-12-22
+---
+
 # ADR-0006：选定 MJX 16207 为首车
 
-状态：已采用。整车已选定。首车选型与底盘范围取代 ADR-0005；旧决策保留。
+状态：已采用。拆枪控前原车试跑正常，车端未拆。首车选型与底盘范围取代 ADR-0005；旧决策保留。
 
 ## 决策
 

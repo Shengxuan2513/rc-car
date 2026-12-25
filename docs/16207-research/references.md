@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: reference
+updated: 2026-12-22
+---
+
 # 外部证据索引
 
 按域名排列，保留页码、时间戳和原始参数。点击文件回到引用上下文。含历史 ADR 与商品线索；收录不表示全文可访问或结论适用于本车。
@@ -32,7 +39,7 @@
 28. <https://f1tenth.github.io/publications/ForzaETH.pdf#page=34> — [literature.md](literature.md)
 29. <https://f1tenth.org/publications/ForzaETH.pdf#page=33> — [literature.md](literature.md) · [README.md](README.md)
 30. <https://github.com/ForzaETH/On-Track-SysID> — [literature.md](literature.md) · [README.md](README.md)
-31. <https://github.com/Shengxuan2513/rc-car> — [review-prompt.md](review-prompt.md)
+31. <https://github.com/Shengxuan2513/embodied-car> — [review-prompt.md](review-prompt.md)
 32. <https://github.com/asukiaaa/esp32-client-for-xbox-controller-with-nim-ble> — [16207-oem-tx-paths.md](../16207-oem-tx-paths.md)
 33. <https://github.com/bitsbits-exe/Sim-RC-Controller> — [16207-boards-and-obstacles.md](../16207-boards-and-obstacles.md)
 34. <https://github.com/esp32beans/M5Stack_Touch_SAC_Joystick> — [16207-boards-and-obstacles.md](../16207-boards-and-obstacles.md)

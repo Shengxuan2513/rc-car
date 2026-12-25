@@ -3,8 +3,8 @@
 > 技术摘录，部分段落及表格已删节。
 
 - **评审方**：Antigravity（Google DeepMind，独立第三方技术评审）
-- **审阅仓库**：`https://github.com/Shengxuan2513/rc-car`
-- **审阅分支 / 提交**：`main` / [`60ec9e6`](https://github.com/Shengxuan2513/rc-car/tree/60ec9e6)（已完整读取仓库全部 28 个文件，并在隔离临时目录复现了 `compare.py --demo` 及分段误差分析）
+- **审阅仓库**：`https://github.com/Shengxuan2513/embodied-car`
+- **审阅分支 / 提交**：`main` / [`60ec9e6`](https://github.com/Shengxuan2513/embodied-car/tree/main)（已完整读取仓库全部 28 个文件，并在隔离临时目录复现了 `compare.py --demo` 及分段误差分析）
 - **审阅日期**：2026-12-21
 - **声明**：仅作只读独立评审，不修改仓库、不预设立场。本文所有仓库引用均锚定于提交 `60ec9e6`，可直接转发给原架构设计 AI 审阅迭代。
 
@@ -26,31 +26,31 @@
 
 ## 2. 现有方案值得保留的设计
 
-1. **严格的“证据分级”与“不以仿真/他车代替实测”原则**（[`docs/16207-research/README.md#L13`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/README.md#L13)、[`docs/16207-boards-and-obstacles.md#L3`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-boards-and-obstacles.md#L3)）：明确区分实物、文献、推算、待验和合成数据，拒绝直接照搬其他车型增益和宣传参数。
-2. **清晰的故障安全原则与状态机思想**（[`docs/adr/0004-control-state-machine.md#L9-L17`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/adr/0004-control-state-machine.md#L9-L17)、[`docs/16207-research/safety.md#L3`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/safety.md#L3)）：准确抓住了核心安全铁律——**“中位不等于刹停，停发不等于中位，有脉冲不等于指令新鲜，上电与重连必须锁止回中后显式解锁”**。
-3. **放弃早期的四电机差速拼装与 OpenIPC 高价数字图传，转向成品四驱底盘 + 独立 5.8 GHz 模拟一体图传**（[`docs/adr/0006-mjx-16207-first-car.md`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/adr/0006-mjx-16207-first-car.md)、[`docs/16207-upgrade-roadmap.md#L20`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-upgrade-roadmap.md#L20)）：5.8 GHz 模拟图传延迟极低（~20–30 ms）、频段与 2.4 GHz 遥控完全隔离、成本仅为 OpenIPC 的 1/3–1/4，是极其明智的降维打击。
-4. **“先只读记录 → 再影子运行 → 后仅限幅介入 CH1”的渐进策略**（[`docs/16207-research/vehicle-control.md#L5-L7`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/vehicle-control.md#L5-L7)）与**不盲目做自动倒车序列、不默认低脉宽就是刹车**的谨慎态度（[`docs/16207-boards-and-obstacles.md#L27`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-boards-and-obstacles.md#L27)）。
-5. **分段标定中位与端点、独立死区重缩放、双扳机冲突优先撤驱动**（[`docs/16207-oem-tx-paths.md#L76-L99`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-oem-tx-paths.md#L76-L99)）。
+1. **严格的“证据分级”与“不以仿真/他车代替实测”原则**（[`docs/16207-research/README.md#L13`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/README.md)、[`docs/16207-boards-and-obstacles.md#L3`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md)）：明确区分实物、文献、推算、待验和合成数据，拒绝直接照搬其他车型增益和宣传参数。
+2. **清晰的故障安全原则与状态机思想**（[`docs/adr/0004-control-state-machine.md#L9-L17`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0004-control-state-machine.md)、[`docs/16207-research/safety.md#L3`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md)）：准确抓住了核心安全铁律——**“中位不等于刹停，停发不等于中位，有脉冲不等于指令新鲜，上电与重连必须锁止回中后显式解锁”**。
+3. **放弃早期的四电机差速拼装与 OpenIPC 高价数字图传，转向成品四驱底盘 + 独立 5.8 GHz 模拟一体图传**（[`docs/adr/0006-mjx-16207-first-car.md`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0006-mjx-16207-first-car.md)、[`docs/16207-upgrade-roadmap.md#L20`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-upgrade-roadmap.md)）：5.8 GHz 模拟图传延迟极低（~20–30 ms）、频段与 2.4 GHz 遥控完全隔离、成本仅为 OpenIPC 的 1/3–1/4，是极其明智的降维打击。
+4. **“先只读记录 → 再影子运行 → 后仅限幅介入 CH1”的渐进策略**（[`docs/16207-research/vehicle-control.md#L5-L7`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/vehicle-control.md)）与**不盲目做自动倒车序列、不默认低脉宽就是刹车**的谨慎态度（[`docs/16207-boards-and-obstacles.md#L27`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md)）。
+5. **分段标定中位与端点、独立死区重缩放、双扳机冲突优先撤驱动**（[`docs/16207-oem-tx-paths.md#L76-L99`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)）。
 
 ---
 
 ## 3. 存在错误或证据不足的结论
 
 ### 3.1 架构判断偏差：“复用原厂枪控模拟输入”被误判为最简单低成本方案
-- **原文档结论**：[`docs/16207-research/hardware-comparison.md#L3`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/hardware-comparison.md#L3) 和 [`docs/16207-oem-tx-paths.md#L5`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-oem-tx-paths.md#L5) 坚持保留 T3B 发射板，用 DAC/数字电位器注入模拟电压，理由是“不换接收机、无同条件数据证明换控更好”。
+- **原文档结论**：[`docs/16207-research/hardware-comparison.md#L3`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/hardware-comparison.md) 和 [`docs/16207-oem-tx-paths.md#L5`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md) 坚持保留 T3B 发射板，用 DAC/数字电位器注入模拟电压，理由是“不换接收机、无同条件数据证明换控更好”。
 - **批判与反驳**：
   2. **三网 2.4 GHz 互扰死结**：原厂 T3B/R30 没有遥测回传。按路线图 V3 引入 ESP-NOW 遥测后，系统将同时运行 **Xbox BLE (2.4 GHz) + 原厂跳频 (2.4 GHz) + ESP-NOW (2.4 GHz)**，且手持端 ESP32 还要处理 BLE 与 Wi-Fi/ESP-NOW 射频时分复用，长尾延迟和丢包将急剧恶化。
   3. **无法根治原厂 R30 失联黑盒**：手持端做得再完美，一旦原厂 2.4 GHz 射频中断，仍完全受制于 R30 未经证实的失联行为。
 
 ### 3.2 Xbox 1914 BLE 静置断报与“新鲜度超时保护”的直接矛盾
-- **原文档假设**：[`docs/16207-oem-tx-paths.md#L97-L101`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-oem-tx-paths.md#L97-L101) 提出“测试静置、恒定半按时是否仍有周期性数据；若只在变化时通知，要有能验证新鲜度的机制”，但未给出可行方案，且默认按新报告时间刷新超时。
+- **原文档假设**：[`docs/16207-oem-tx-paths.md#L97-L101`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md) 提出“测试静置、恒定半按时是否仍有周期性数据；若只在变化时通知，要有能验证新鲜度的机制”，但未给出可行方案，且默认按新报告时间刷新超时。
 - **独立核查事实**：Xbox Series X|S (Model 1914) BLE HID 协议确为**事件驱动（Change-driven）**。当摇杆静止或**扳机恒定半按匀速巡航**时，手柄固件会利用 BLE Slave Latency 停止发送 GATT Notification（0 Hz 报告率），仅在链路层维持连接事件。
 - **后果**：若按“无新 HID 报告即判过期（如 100–200 ms）”执行，车辆直线匀速行驶几百毫秒就会误触发急停锁止；若放宽超时或只依赖默认 BLE Supervision Timeout（通常 2–4 秒），则在 36 km/h 时失联后车辆会**盲冲 20–40 米**！
 
 ### 3.3 `compare.py` 中的“鲁棒卡尔曼滤波”存在严重逻辑缺陷与实证失效
-- **原文档结论**：[`docs/16207-research/vehicle-control.md#L25-L32`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/vehicle-control.md#L25-L32) 展示了 `spikes.csv` 上鲁棒 KF 的总 RMSE（0.1809 m/s）优于普通 KF（0.2160 m/s）与 EMA（0.1913 m/s）。
+- **原文档结论**：[`docs/16207-research/vehicle-control.md#L25-L32`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/vehicle-control.md) 展示了 `spikes.csv` 上鲁棒 KF 的总 RMSE（0.1809 m/s）优于普通 KF（0.2160 m/s）与 EMA（0.1913 m/s）。
 - **独立复现与分段解剖（关键发现）**：
-  对仓库 [`docs/16207-research/compare.py`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/compare.py) 及 [`docs/16207-research/spikes.csv`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/spikes.csv) 进行分段统计后发现：
+  对仓库 [`docs/16207-research/compare.py`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compare.py) 及 [`docs/16207-research/spikes.csv`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/spikes.csv) 进行分段统计后发现：
 
   | 时段（物理含义） | Raw (RMSE / Max) | EMA (RMSE / Max) | KF (RMSE / Max) | **Robust KF (RMSE / Max)** |
   |---|---:|---:|---:|---:|
@@ -62,16 +62,16 @@
   - **本质结论**：单靠轮速做鲁棒 KF 只能滤除**孤立单点毛刺**（中值滤波 `median(3)` 仅需 3 行代码、零参数、无锁死风险即可彻底解决！），**完全无法解决轮胎打滑估计**。
 
 ### 3.4 总线带宽、延迟预算与物理模型的疏漏
-1. **VL53L5CX I²C 带宽算错前提**（[`docs/16207-research/compute-budget.md#L13-L16`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/compute-budget.md#L13-L16)）：文档按 400 kbit/s 计算，认为 8×8 四目标 453.6 kbit/s 超带宽。事实上 **VL53L5CX 与 ESP32-S3 均原生支持 1 MHz (Fast-Mode Plus) I²C**。但文档漏掉了更致命的工程瓶颈：**使用21 cm 杜邦线在 45A 无刷电机强 EMI 环境下跑高速 I²C，总线极易因噪声拉死 SDA（I²C Bus Lockup）**，而 ESP-IDF I²C 驱动一旦超时阻塞会拖垮任务调度。
-2. **端到端延迟与停车距离假设偏乐观**（[`docs/16207-research/compute-budget.md#L7-L14`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/compute-budget.md#L7-L14)、[`docs/16207-boards-and-obstacles.md#L50-L64`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-boards-and-obstacles.md#L50-L64)）：
+1. **VL53L5CX I²C 带宽算错前提**（[`docs/16207-research/compute-budget.md#L13-L16`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compute-budget.md)）：文档按 400 kbit/s 计算，认为 8×8 四目标 453.6 kbit/s 超带宽。事实上 **VL53L5CX 与 ESP32-S3 均原生支持 1 MHz (Fast-Mode Plus) I²C**。但文档漏掉了更致命的工程瓶颈：**使用21 cm 杜邦线在 45A 无刷电机强 EMI 环境下跑高速 I²C，总线极易因噪声拉死 SDA（I²C Bus Lockup）**，而 ESP-IDF I²C 驱动一旦超时阻塞会拖垮任务调度。
+2. **端到端延迟与停车距离假设偏乐观**（[`docs/16207-research/compute-budget.md#L7-L14`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compute-budget.md)、[`docs/16207-boards-and-obstacles.md#L50-L64`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md)）：
    - 停车表数学计算（$D = vT + v^2/(2a) + M$）本身正确，但 $T = 0.10\ \text{s}$ 过于乐观：手端 BLE 连接间隔（15–30 ms）+ 控制任务（10 ms）+ T3B 空口发包（~10–20 ms）+ 50 Hz PWM 等待（20 ms）+ E45A ESC 刹车响应与机械死区（50–100 ms），真实端到端延迟极易达到 **120–250 ms**。
    - MJX 16207 轴距仅 **174–175 mm**、轮径 77 mm、高重心，在 30–45 km/h 下若强力电刹（$a > 5\ \text{m/s}^2$）极易前翻失控；实际安全减速度 $3\text{–}5\ \text{m/s}^2$ 时，30 km/h 停车需 8–13 m，40 km/h 需 14–22 m。
-3. **VL53L5CX 室外阳光衰减被低估**（[`docs/16207-boards-and-obstacles.md#L35`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-boards-and-obstacles.md#L35)、[`docs/16207-research/sensor-options.md#L21`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/sensor-options.md#L21)）：项目主要场景是**室外柏油和平整砖路**，但 VL53L5CX（940 nm VCSEL）在室外直射阳光下 SPAD 极易饱和，有效测距会从室内 4 m **暴跌至 0.3–1.5 m**，几乎不具备室外实用价值（哪怕换成抗光改进版 VL53L8CX 室外也仅 ~2.8 m）。
+3. **VL53L5CX 室外阳光衰减被低估**（[`docs/16207-boards-and-obstacles.md#L35`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md)、[`docs/16207-research/sensor-options.md#L21`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/sensor-options.md)）：项目主要场景是**室外柏油和平整砖路**，但 VL53L5CX（940 nm VCSEL）在室外直射阳光下 SPAD 极易饱和，有效测距会从室内 4 m **暴跌至 0.3–1.5 m**，几乎不具备室外实用价值（哪怕换成抗光改进版 VL53L8CX 室外也仅 ~2.8 m）。
 4. **ESP32-S3 算力评价**：算力本身**绰绰有余**（双核 240 MHz + 浮点/SIMD，跑 200–500 Hz IMU 滤波、偏航阻尼控制、PWM/CRSF 解析和遥测负载不到 15%），**真正的瓶颈不是 CPU 算力，而是无线射频共存、I²C/UART 总线抗干扰、电源完整性以及 1:16 底盘机械虚位**。
 
 ### 3.5 文档内部矛盾与维护冗余
-- [`docs/16207-research/review-prompt.md#L3`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/review-prompt.md#L3) 写基准 `d287987`，但当前 `HEAD` 为 `60ec9e6`。
-- [`docs/16207-research/README.md`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/README.md)、[`docs/16207-research/hardware-comparison.md`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/hardware-comparison.md)、[`docs/16207-research/sensor-options.md`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/sensor-options.md) 存在大量逐字复制的重复段落，后续修改极易失步。
+- [`docs/16207-research/review-prompt.md#L3`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/review-prompt.md) 写基准 `d287987`，但当前 `HEAD` 为 `60ec9e6`。
+- [`docs/16207-research/README.md`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/README.md)、[`docs/16207-research/hardware-comparison.md`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/hardware-comparison.md)、[`docs/16207-research/sensor-options.md`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/sensor-options.md) 存在大量逐字复制的重复段落，后续修改极易失步。
 
 ---
 
@@ -113,14 +113,14 @@
 
 | 级别 | 问题描述 | 对应文件与行号 | 证据 / 依据 | 具体修改建议 |
 |---|---|---|---|---|
-| **阻断** | TMUX1574 掉电高阻而非切回中位，导致 T3B 输入悬空 | [`docs/16207-oem-tx-paths.md#L89`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-oem-tx-paths.md#L89)、[`docs/16207-research/safety.md#L7`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/safety.md#L7) | TI TMUX1574 数据手册明确 $V_{DD}=0$ 时为高阻隔离（Powered-off Protection），不导通 A 通道 | 若坚持改原控，改用**双刀双掷信号继电器**（如 Omron G6K-2F，断电机械常闭端 NC 物理接中位分压）；**更推荐直接放弃模拟注入，换 ELRS 数字链路**。 |
-| **阻断** | Xbox 1914 BLE 静置断报与新鲜度超时冲突 | [`docs/16207-oem-tx-paths.md#L97-L101`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-oem-tx-paths.md#L97-L101)、[`docs/16207-research/safety.md#L18`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/safety.md#L18) | Xbox 1914 BLE HID 为变化触发，恒定油门时无 Notification | 在 NimBLE / BTstack 中强制请求 `conn_interval = 7.5–15 ms`、`slave_latency = 0`、`supervision_timeout = 150–200 ms`，并以底层 BLE 链路事件/周期性 GATT Read 确认存活，同时将 BLE 接收序列号与喂狗绑定。 |
-| **阻断** | 原厂 R30 失联与 T3B 电位器激励方式完全未测 | [`docs/16207-oem-tx-measurements.csv#L1-L49`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-oem-tx-measurements.csv#L1-L49)（全空）、[`docs/16207-research/safety.md#L20`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/safety.md#L20) | 测量表无任何数据，R30 失联波形未知 | 优先完成第 9 节的实验 1、2；若发现 T3B 为脉冲扫描激励或 R30 失联保持油门，立即终止模拟改装路线。 |
-| **高** | TPS3430/3431 无引脚 VSON 封装难以手工搭建，且无法防语义误喂狗 | [`docs/16207-oem-tx-paths.md#L90`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-oem-tx-paths.md#L90)、[`docs/16207-research/safety.md#L9`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/safety.md#L9) | TI 手册：TPS3430/3431 为 3×3 mm VSON-8/10 贴片封装 | 改用 DIP/SOP 易焊监控芯片（如 MAX706 / TPL5010 + 74HC74 锁存器），或用一颗独立低成本 8 位 MCU（如 ATtiny85 / CH32V003）同时做“心跳过期 + 脉冲合法性检查 + 硬编码 1500 µs 中位兜底”。 |
-| **高** | 电源共因失效（小容量 3S 电池压降 + BEC 过载） | [`docs/16207-research/wiring.md#L16`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/wiring.md#L16) | 16207 标配 3S 1050 mAh 25C（~26 A）vs E45A 45 A 峰值，BEC 仅 ~1.5–2 A | 车载逻辑电路（ESP32-S3 + 传感器）使用独立宽压输入 Buck-Boost（如 3–15 V 转 5 V/3 A，输入端加 1000 µF 低 ESR 电容 + 肖特基防反灌二极管），甚至测试阶段用独立 1S/2S 小锂电彻底隔离动力压降。 |
-| **高** | 三套 2.4 GHz 链路（BLE + 原厂 + ESP-NOW）同频干扰 | [`docs/16207-upgrade-roadmap.md#L19-L21`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-upgrade-roadmap.md#L19-L21)、[`docs/16207-oem-tx-paths.md#L115`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-oem-tx-paths.md#L115) | 乐鑫共存文档明确指出 ESP32 单射频前端在 BLE + Wi-Fi/ESP-NOW 并发时存在时分冲突与丢包 | 升级到 **ELRS**（自带双向遥测，消灭 ESP-NOW），或者车端只用 SD 卡本地高速记录日志，放弃实时 2.4 GHz 遥测。 |
-| **中** | 鲁棒 KF 在偏置恢复后发生滤波器锁死，且无法区分打滑 | [`docs/16207-research/compare.py#L56-L62`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/compare.py#L56-L62)、[`docs/16207-research/vehicle-control.md#L25-L32`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/vehicle-control.md#L25-L32) | 本次复现 `spikes.csv` 5.5–5.7 s 段 `robust` RMSE=0.687，是普通 KF (0.338) 的 2 倍 | 单轮速去毛刺改用 **3 点中值滤波 + 低通**；真正做速度/打滑估计必须构建 **2 状态互补滤波或 EKF（IMU 纵向加速度 `ax` 做预测，轮速做创新门控更新，且仅在非打滑段更新）**。 |
-| **中** | VL53L5CX I²C 带宽按 400 kHz 误判，且忽略室外阳光衰减与杜邦线 EMI | [`docs/16207-research/compute-budget.md#L13-L16`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/compute-budget.md#L13-L16)、[`docs/16207-research/sensor-options.md#L21`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-research/sensor-options.md#L21) | VL53L5CX 与 S3 支持 1 MHz Fm+；室外强光下 VL53L5CX 测距跌至 0.3–1.5 m | 明确 VL53L5CX 仅作**室内低速**教学验证，不用于室外；车端所有传感器弃用 21 cm 杜邦线，改用带锁扣短屏蔽线（JST-GH/SH），I²C 加 2.2 kΩ 强上拉与总线复位恢复逻辑。 |
+| **阻断** | TMUX1574 掉电高阻而非切回中位，导致 T3B 输入悬空 | [`docs/16207-oem-tx-paths.md#L89`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)、[`docs/16207-research/safety.md#L7`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md) | TI TMUX1574 数据手册明确 $V_{DD}=0$ 时为高阻隔离（Powered-off Protection），不导通 A 通道 | 若坚持改原控，改用**双刀双掷信号继电器**（如 Omron G6K-2F，断电机械常闭端 NC 物理接中位分压）；**更推荐直接放弃模拟注入，换 ELRS 数字链路**。 |
+| **阻断** | Xbox 1914 BLE 静置断报与新鲜度超时冲突 | [`docs/16207-oem-tx-paths.md#L97-L101`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)、[`docs/16207-research/safety.md#L18`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md) | Xbox 1914 BLE HID 为变化触发，恒定油门时无 Notification | 在 NimBLE / BTstack 中强制请求 `conn_interval = 7.5–15 ms`、`slave_latency = 0`、`supervision_timeout = 150–200 ms`，并以底层 BLE 链路事件/周期性 GATT Read 确认存活，同时将 BLE 接收序列号与喂狗绑定。 |
+| **阻断** | 原厂 R30 失联与 T3B 电位器激励方式完全未测 | [`docs/16207-oem-tx-measurements.csv#L1-L49`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-measurements.csv)（全空）、[`docs/16207-research/safety.md#L20`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md) | 测量表无任何数据，R30 失联波形未知 | 优先完成第 9 节的实验 1、2；若发现 T3B 为脉冲扫描激励或 R30 失联保持油门，立即终止模拟改装路线。 |
+| **高** | TPS3430/3431 无引脚 VSON 封装难以手工搭建，且无法防语义误喂狗 | [`docs/16207-oem-tx-paths.md#L90`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)、[`docs/16207-research/safety.md#L9`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md) | TI 手册：TPS3430/3431 为 3×3 mm VSON-8/10 贴片封装 | 改用 DIP/SOP 易焊监控芯片（如 MAX706 / TPL5010 + 74HC74 锁存器），或用一颗独立低成本 8 位 MCU（如 ATtiny85 / CH32V003）同时做“心跳过期 + 脉冲合法性检查 + 硬编码 1500 µs 中位兜底”。 |
+| **高** | 电源共因失效（小容量 3S 电池压降 + BEC 过载） | [`docs/16207-research/wiring.md#L16`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/wiring.md) | 16207 标配 3S 1050 mAh 25C（~26 A）vs E45A 45 A 峰值，BEC 仅 ~1.5–2 A | 车载逻辑电路（ESP32-S3 + 传感器）使用独立宽压输入 Buck-Boost（如 3–15 V 转 5 V/3 A，输入端加 1000 µF 低 ESR 电容 + 肖特基防反灌二极管），甚至测试阶段用独立 1S/2S 小锂电彻底隔离动力压降。 |
+| **高** | 三套 2.4 GHz 链路（BLE + 原厂 + ESP-NOW）同频干扰 | [`docs/16207-upgrade-roadmap.md#L19-L21`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-upgrade-roadmap.md)、[`docs/16207-oem-tx-paths.md#L115`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md) | 乐鑫共存文档明确指出 ESP32 单射频前端在 BLE + Wi-Fi/ESP-NOW 并发时存在时分冲突与丢包 | 升级到 **ELRS**（自带双向遥测，消灭 ESP-NOW），或者车端只用 SD 卡本地高速记录日志，放弃实时 2.4 GHz 遥测。 |
+| **中** | 鲁棒 KF 在偏置恢复后发生滤波器锁死，且无法区分打滑 | [`docs/16207-research/compare.py#L56-L62`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compare.py)、[`docs/16207-research/vehicle-control.md#L25-L32`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/vehicle-control.md) | 本次复现 `spikes.csv` 5.5–5.7 s 段 `robust` RMSE=0.687，是普通 KF (0.338) 的 2 倍 | 单轮速去毛刺改用 **3 点中值滤波 + 低通**；真正做速度/打滑估计必须构建 **2 状态互补滤波或 EKF（IMU 纵向加速度 `ax` 做预测，轮速做创新门控更新，且仅在非打滑段更新）**。 |
+| **中** | VL53L5CX I²C 带宽按 400 kHz 误判，且忽略室外阳光衰减与杜邦线 EMI | [`docs/16207-research/compute-budget.md#L13-L16`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compute-budget.md)、[`docs/16207-research/sensor-options.md#L21`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/sensor-options.md) | VL53L5CX 与 S3 支持 1 MHz Fm+；室外强光下 VL53L5CX 测距跌至 0.3–1.5 m | 明确 VL53L5CX 仅作**室内低速**教学验证，不用于室外；车端所有传感器弃用 21 cm 杜邦线，改用带锁扣短屏蔽线（JST-GH/SH），I²C 加 2.2 kΩ 强上拉与总线复位恢复逻辑。 |
 
 ---
 
@@ -183,7 +183,7 @@
    - **做法**：原车状态，逻辑分析仪/示波器接 R30 的 CH1/CH2 信号脚与地（注意共地），低油门运行中突然关闭 T3B 开关，记录 CH2 脉宽变化（回 1500 µs？停发脉冲？保持旧值？）及电机停转时间；再测试“前进→推刹车→回中→再推倒车”的精确脉宽与保持时间阈值。
    - **停止/判据**：若 R30 失联保持旧油门，**立即否决“V1 保留原厂无线”方案**。
 3. **实验三：原厂 T3B 电位器直流与示波器动态激励排查（仅在仍考虑保留原控时执行，车端断电）**
-   - **做法**：完成 [`docs/16207-oem-tx-measurements.csv`](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6/docs/16207-oem-tx-measurements.csv) 全部填表，并用示波器（10× 探头，100 µs/格）观察 RW2 与扳机参考端是否存在脉冲扫描供电，以及 2 节新旧 AA 电池下参考电压是否漂移。
+   - **做法**：完成 [`docs/16207-oem-tx-measurements.csv`](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-measurements.csv) 全部填表，并用示波器（10× 探头，100 µs/格）观察 RW2 与扳机参考端是否存在脉冲扫描供电，以及 2 节新旧 AA 电池下参考电压是否漂移。
    - **停止/判据**：若发现脉冲扫描激励、或电压跨度极小、或参考地与电池负极不等电位，**立即放弃 T3B 模拟改造，转向 ELRS**。
 4. **实验四：16207 原车机械虚位与实测刹停距离摸底（原遥控，封闭空场）**
    - **做法**：静态测量舵臂转动到车轮实际偏转之间的死区角度（°）；在柏油与砖路分别以约 10、20、30 km/h 匀速进场，用地面标线+60 fps 手机俯拍测滑行距离与人工急刹距离（同时观察是否前翻或甩尾）。

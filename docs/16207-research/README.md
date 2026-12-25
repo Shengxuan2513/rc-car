@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: mixed
+updated: 2026-12-22
+---
+
 # MJX 16207｜从 Xbox 单一输入到车载辅助：论文与实物验证笔记
 
 > 更新：[ADR-0008](../adr/0008-link-gates.md) 优先。下文原厂链路为条件分支，不是选型或放行决定。

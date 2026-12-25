@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: reference
+updated: 2026-12-22
+---
+
 # 原板与换控决策
 
 > 更新：[ADR-0008](../adr/0008-link-gates.md) 优先。下文原厂链路为条件分支，不是选型或放行决定。

@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: docs/adr/0006-mjx-16207-first-car.md
+evidence: calculated
+updated: 2026-12-22
+---
+
 # ADR-0002　四驱车自动绕障范围与硬件
 
 2026-11-27 · 提议，待选型和实车验证

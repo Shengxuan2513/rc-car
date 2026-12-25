@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: calculated
+updated: 2026-12-22
+---
+
 # 运算位置与延迟预算｜推算，不是跑分
 
 手端负责 Xbox 映射，车端本地闭环，手机仅显示，电脑和 Codex 用于开发与离线分析。图传独立。大型视觉、建图、规划另评估。[S3](https://www.espressif.com/products/socs/esp32-s3) 双核最高 240 MHz、512 KB 内部 SRAM，并非全部可用。200 Hz 每核每周期最多 120 万时钟，不等于指令数。核心 1 尝试 SPI IMU 200–500 Hz 与控制 100–200 Hz；核心 0 异步测距、限长日志和遥测 10–30 Hz。禁止控制任务阻塞等慢帧。
