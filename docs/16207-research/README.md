@@ -2,7 +2,7 @@
 status: active
 superseded_by: none
 evidence: mixed
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 # MJX 16207｜从 Xbox 单一输入到车载辅助：论文与实物验证笔记
@@ -15,7 +15,7 @@ updated: 2026-12-22
 
 [当前路线](../16207-upgrade-roadmap.md)：P2 合并采集与稳向。图传、遥测、手机仪表盘并行，旧文献中的 V 编号不作为当前排期。
 
-**进度：P0 未通过。** 拆前试跑正常，枪控已拆，车端未拆。仅 Xbox 驾驶。所有辅助与接线都是候选方案。冲突以 [ADR-0007](../adr/0007-xbox-safety.md) 和 [安全验收](safety.md) 为准。
+**进度：P0 未通过。** 拆前试跑正常，枪控已拆，车端未拆。仅 Xbox 驾驶。所有辅助与接线都是候选方案。链路决策以 [ADR-0008](../adr/0008-link-gates.md) 和 [安全验收](safety.md) 为准。
 
 - [书目与 DOI](literature.md) · [全部外部链接及引用位置](references.md) · [第三方审阅提示词](review-prompt.md)
 - [原板方案](../16207-oem-tx-paths.md) · [原始测量空表](../16207-oem-tx-measurements.csv) · [换控比较](hardware-comparison.md) · [其他板子](../16207-boards-and-obstacles.md)
