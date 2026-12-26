@@ -1,0 +1,6 @@
+/.codex-attachments/
+/.playwright-mcp/
+/docs/16207-research.zip
+__pycache__/
+*.pyc
+*.compared.csv

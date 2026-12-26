@@ -3,7 +3,7 @@
 > 技术摘录，部分段落及表格已删节。
 
 **评审人：ChatGPT（OpenAI）**  
-2026-12-21 · Shengxuan2513/rc-car · main · [60ec9e6c6fd16b3054ac45f1584219d3ab17da6d](https://github.com/Shengxuan2513/rc-car/tree/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d)
+2026-12-21 · Shengxuan2513/embodied-car · main · [60ec9e6c6fd16b3054ac45f1584219d3ab17da6d](https://github.com/Shengxuan2513/embodied-car/tree/main)
 
 ## 01　总体评价与放行结论
 
@@ -27,16 +27,16 @@
 
 ## 02　现有方案值得保留的设计
 
-- **保留机械母车，不重做底盘。** 先把车辆轮胎、回差、轴承、传动和舵保修到可重复。[0006-mjx-16207-first-car.md:L5-L13](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/adr/0006-mjx-16207-first-car.md#L5-L13) 与 [hardware-comparison.md:L5-L18](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/hardware-comparison.md#L5-L18) 的“电压 → CH1 → 舵臂 → 轮角 → 轨迹”双向慢扫能区分电子量化与机械空行程，比先用高精度舵机更有价值。
-- **保留按权限分期，不按硬件分期。** [0007-xbox-safety.md:L3-L5](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/adr/0007-xbox-safety.md#L3-L5) 和 [16207-upgrade-roadmap.md:L9-L21](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-upgrade-roadmap.md#L9-L21) 明确 P0 未通过、车辆先旁听、后只改方向。将原滑臂只作断电维修复原，避免双驾驶源。在手柄映射里保留双扳机冲突锁止、死区重标定、正常斜率限制和故障直接退出，不把 LT 当作简单负速度。见 [16207-oem-tx-paths.md:L97-L102](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-paths.md#L97-L102)。
-- **保留不同物理量的区分。** [safety.md:L3-L10](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L3-L10) 正确区分停发、回中、撤驱动和停车。[16207-boards-and-obstacles.md:L48-L76](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-boards-and-obstacles.md#L48-L76) 已写明实测停车距离不要重复计电调延迟、近障不能被远读数冲掉。[vehicle-control.md:L5-L7](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/vehicle-control.md#L5-L7) 把偏航阻尼和航向保持分开。这些是设计要求，不是已通过的测试。
-- **保留离线工具和负结果。** [compare.py:L27-L46](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/compare.py#L27-L46) 使用独占输出、检查时序和非有限数；没有参考地速不排名。[vehicle-control.md:L25-L32](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/vehicle-control.md#L25-L32) 已明确合成数据的局限，没把论文参数或手柄刷新率当实车成绩。
+- **保留机械母车，不重做底盘。** 先把车辆轮胎、回差、轴承、传动和舵保修到可重复。[0006-mjx-16207-first-car.md:L5-L13](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0006-mjx-16207-first-car.md) 与 [hardware-comparison.md:L5-L18](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/hardware-comparison.md) 的“电压 → CH1 → 舵臂 → 轮角 → 轨迹”双向慢扫能区分电子量化与机械空行程，比先用高精度舵机更有价值。
+- **保留按权限分期，不按硬件分期。** [0007-xbox-safety.md:L3-L5](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0007-xbox-safety.md) 和 [16207-upgrade-roadmap.md:L9-L21](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-upgrade-roadmap.md) 明确 P0 未通过、车辆先旁听、后只改方向。将原滑臂只作断电维修复原，避免双驾驶源。在手柄映射里保留双扳机冲突锁止、死区重标定、正常斜率限制和故障直接退出，不把 LT 当作简单负速度。见 [16207-oem-tx-paths.md:L97-L102](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)。
+- **保留不同物理量的区分。** [safety.md:L3-L10](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md) 正确区分停发、回中、撤驱动和停车。[16207-boards-and-obstacles.md:L48-L76](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md) 已写明实测停车距离不要重复计电调延迟、近障不能被远读数冲掉。[vehicle-control.md:L5-L7](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/vehicle-control.md) 把偏航阻尼和航向保持分开。这些是设计要求，不是已通过的测试。
+- **保留离线工具和负结果。** [compare.py:L27-L46](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compare.py) 使用独占输出、检查时序和非有限数；没有参考地速不排名。[vehicle-control.md:L25-L32](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/vehicle-control.md) 已明确合成数据的局限，没把论文参数或手柄刷新率当实车成绩。
 
 ## 03　错误、证据不足与独立复算
 
 ### 3.1 原厂链路：最严重的反例是“掉线时正常，重连时突然起步”
 
-假设 Xbox 持续按住 RT，手端仍接收新 BLE 报告。原厂射频消失，R30 正确回中；射频恢复，由于手端从未发现掉线，仍发送原来的正驱动。即使所有手端看门狗、输入有效性、DAC 回读都正常，车仍可能重新起步。**只检验断线瞬间是否回中，不能验证重连锁止。** 只重启接收机或只重启电调也有同一问题。见 [safety.md:L18-L23](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L18-L23)、[16207-upgrade-roadmap.md:L31-L35](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-upgrade-roadmap.md#L31-L35)、[16207-oem-tx-paths.md:L110-L115](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-paths.md#L110-L115)。
+假设 Xbox 持续按住 RT，手端仍接收新 BLE 报告。原厂射频消失，R30 正确回中；射频恢复，由于手端从未发现掉线，仍发送原来的正驱动。即使所有手端看门狗、输入有效性、DAC 回读都正常，车仍可能重新起步。**只检验断线瞬间是否回中，不能验证重连锁止。** 只重启接收机或只重启电调也有同一问题。见 [safety.md:L18-L23](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md)、[16207-upgrade-roadmap.md:L31-L35](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-upgrade-roadmap.md)、[16207-oem-tx-paths.md:L110-L115](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)。
 
 更强的限制是**可观测性**：若 R30 在失联时继续输出同样周期和宽度的合法脉冲，车端测到的序列与驾驶者持续按住扳机完全相同。反之，若失联产生合法中位，它也可能与驾驶者主动松手完全相同。前者无法凭 PWM 检测失联，后者无法凭中位识别一段新会话。对两种历史输入完全相同的算法，不能要求不同判决。加一块同样只看 CH2 的 MCU 不能解决。
 
@@ -46,16 +46,16 @@
 
 |位置|问题|最小修订建议|
 |---|---|---|
-|[0004-control-state-machine.md:L11-L19](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/adr/0004-control-state-machine.md#L11-L19)、[0007-xbox-safety.md:L3-L5](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/adr/0007-xbox-safety.md#L3-L5)、[safety.md:L10](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L10)|历史状态机回中就绪后可由普通输入进入手动；现行方案要求明确解锁。|标注旧表不再可执行。统一成复位优先锁止 → 新会话 → 连续中位 → 解锁键先释放再新按下 → 允许运行。失效清队列并作废旧授权。|
-|[hardware-comparison.md:L3](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/hardware-comparison.md#L3)、[0007-xbox-safety.md:L5](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/adr/0007-xbox-safety.md#L5)|换链路条件写成仅距离不足，漏掉安全性不可验证。|增加保持旧值、无重连锁止、时限超标、模拟接口不可靠四项退出条件。|
-|[wiring.md:L7-L16](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/wiring.md#L7-L16)、[vehicle-control.md:L7](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/vehicle-control.md#L7)|GPIO18 单路脉冲一般只有速率，不能凭其确认正向。LT、正驱 PWM 也不能排除反向滑行。|前进/后退/未知三态。用有符号测量，例如 A/B 正交及独立地面参照；补第二输入与诊断资源。方向不明时不闭环。|
-|[sensor-fusion.md:L5-L7](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/sensor-fusion.md#L5-L7)、[16207-boards-and-obstacles.md:L44](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-boards-and-obstacles.md#L44)|要求每帧序号和测量时间，但 [TFmini-S 9 字节帧](https://benewake.com/uploadfiles/2025/04/20250430172025579.pdf) 没有原生帧号或测量时间。|区分传感器元数据、主机收包计数与估计采样区间；原生未知就留空。递增的主机编号不能证明传感器内部没冻结。|
+|[0004-control-state-machine.md:L11-L19](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0004-control-state-machine.md)、[0007-xbox-safety.md:L3-L5](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0007-xbox-safety.md)、[safety.md:L10](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md)|历史状态机回中就绪后可由普通输入进入手动；现行方案要求明确解锁。|标注旧表不再可执行。统一成复位优先锁止 → 新会话 → 连续中位 → 解锁键先释放再新按下 → 允许运行。失效清队列并作废旧授权。|
+|[hardware-comparison.md:L3](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/hardware-comparison.md)、[0007-xbox-safety.md:L5](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0007-xbox-safety.md)|换链路条件写成仅距离不足，漏掉安全性不可验证。|增加保持旧值、无重连锁止、时限超标、模拟接口不可靠四项退出条件。|
+|[wiring.md:L7-L16](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/wiring.md)、[vehicle-control.md:L7](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/vehicle-control.md)|GPIO18 单路脉冲一般只有速率，不能凭其确认正向。LT、正驱 PWM 也不能排除反向滑行。|前进/后退/未知三态。用有符号测量，例如 A/B 正交及独立地面参照；补第二输入与诊断资源。方向不明时不闭环。|
+|[sensor-fusion.md:L5-L7](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/sensor-fusion.md)、[16207-boards-and-obstacles.md:L44](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md)|要求每帧序号和测量时间，但 [TFmini-S 9 字节帧](https://benewake.com/uploadfiles/2025/04/20250430172025579.pdf) 没有原生帧号或测量时间。|区分传感器元数据、主机收包计数与估计采样区间；原生未知就留空。递增的主机编号不能证明传感器内部没冻结。|
 
 ### 3.3 ESP32-S3：计算余量可能足够，截止时间尚未证明
 
-[compute-budget.md:L3-L18](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/compute-budget.md#L3-L18) 的每核 240 MHz / 200 Hz = **120 万时钟/周期**正确；若计算目标 1 ms，则实际只预算 24 万时钟，不是 120 万条指令。双核与 512 KB SRAM 是[芯片规格](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)，不等于两倍单任务时限或可用堆。对 SPI IMU、脉宽捕获、标量滤波、低维估计及有限幅度 CH1 修正，我会保留 S3；没有证据需要 Linux 主机，也没有基准支持同时运行密集视觉、建图和高频优化。
+[compute-budget.md:L3-L18](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compute-budget.md) 的每核 240 MHz / 200 Hz = **120 万时钟/周期**正确；若计算目标 1 ms，则实际只预算 24 万时钟，不是 120 万条指令。双核与 512 KB SRAM 是[芯片规格](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)，不等于两倍单任务时限或可用堆。对 SPI IMU、脉宽捕获、标量滤波、低维估计及有限幅度 CH1 修正，我会保留 S3；没有证据需要 Linux 主机，也没有基准支持同时运行密集视觉、建图和高频优化。
 
-**一个应实际改正的配置：** [16207-upgrade-roadmap.md:L39](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-upgrade-roadmap.md#L39) 选 BMI270，而 [compute-budget.md:L11](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/compute-budget.md#L11) 用 500 Hz IMU 举例。[Bosch 数据表表 9、13](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=30) 中邻近原生 ODR 是 400、800 Hz，非 500 Hz。若以 500 Hz 轮询 400 Hz 源会重复读，轮询 800 Hz 则会漏样。建议从 400 Hz 数据就绪或 FIFO、200 Hz 计算开始，按实际时间戳降采样。普通滤波设置下 400 Hz 陀螺典型群延迟约 3.55 ms、加速度约 2 ms；相同读取时刻也不等于同一物理时刻。
+**一个应实际改正的配置：** [16207-upgrade-roadmap.md:L39](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-upgrade-roadmap.md) 选 BMI270，而 [compute-budget.md:L11](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compute-budget.md) 用 500 Hz IMU 举例。[Bosch 数据表表 9、13](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=30) 中邻近原生 ODR 是 400、800 Hz，非 500 Hz。若以 500 Hz 轮询 400 Hz 源会重复读，轮询 800 Hz 则会漏样。建议从 400 Hz 数据就绪或 FIFO、200 Hz 计算开始，按实际时间戳降采样。普通滤波设置下 400 Hz 陀螺典型群延迟约 3.55 ms、加速度约 2 ms；相同读取时刻也不等于同一物理时刻。
 
 |输入与假设|纯传输时间|总线占用下界|按原表另加 5+1+20 ms 到输出开始|
 |---|---|---|---|
@@ -81,7 +81,7 @@
 
 ### 3.5 动力学与稳定：先辨识转向，再谈“车身稳定”
 
-[vehicle-control.md:L3-L7](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/vehicle-control.md#L3-L7) 的近直行 −K·横摆率可作为阻尼研究，不是完整电子稳定系统。定义 x 向前、y 向左、左转为正。低速小侧滑单轨模型以后轴中心速度 v 表示：r≈v·tan(δ)/L，R≈L/tan(δ)，横向加速度约 v·r。δ 是前轮等效角，L 是实测轴距，均不能用舵机标称角代替。等速左右圆、不同路面、同角不同速度记录 r、半径和滞回；残差随速度系统增长时停止沿用运动学模型。
+[vehicle-control.md:L3-L7](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/vehicle-control.md) 的近直行 −K·横摆率可作为阻尼研究，不是完整电子稳定系统。定义 x 向前、y 向左、左转为正。低速小侧滑单轨模型以后轴中心速度 v 表示：r≈v·tan(δ)/L，R≈L/tan(δ)，横向加速度约 v·r。δ 是前轮等效角，L 是实测轴距，均不能用舵机标称角代替。等速左右圆、不同路面、同角不同速度记录 r、半径和滞回；残差随速度系统增长时停止沿用运动学模型。
 
 **闭环反例。** 小角度下转向到横摆率的增益约 v/L，倒车会换符号，高速则同一个 K 的闭环增益变大。假设总延迟 40 ms，在 5 Hz 仅纯延迟已多出 72° 相位滞后，尚未算舵机与轮胎。静态负反馈可能动态摆振。先用影子模式验证方向与量级，再在确定前进、近中位、时间戳可信且车速在试验域内时试小幅修正；驾驶者明显转向立即交还，退出不制造跳变。量化峰值、整定时间、横向偏离、修舵次数与反向摆动。不要为跨越舵保间隙而猛加增益。[Romijn 双驱平台](https://laris.univ-angers.fr/_resource/IFAC2017/IFAC_Paper_2235.pdf) 和 [Baars 非线性模型](https://doi.org/10.1109/TVT.2021.3085503) 不能为本车增益背书。
 
@@ -93,9 +93,9 @@
 
 ### 3.6 鲁棒卡尔曼滤波：数学合理，不值得现在上车
 
-[compare.py:L8-L17](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/compare.py#L8-L17)、[compare.py:L47-L66](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/compare.py#L47-L66) 是标量随机游走：P⁻=P+qΔt，e=z−x⁻，K=P⁻/(P⁻+R有效)，x=x⁻+Ke，P=(1−K)P⁻。令 w=1/√(1+(e/c)²)，则 R有效=R/w²，与 [WoLF-IMQ 的标量权重形式](https://arxiv.org/pdf/2405.05646#page=4) 一致。默认 σ=0.12 m/s，q=0.18 (m/s)²/s，c=0.55 m/s。固定 c 不随速度、Δt、创新方差或工况变化，不能把 P 直接视作已校准的实际误差界。这不是 IMU 融合器或物理打滑检测器。
+[compare.py:L8-L17](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compare.py)、[compare.py:L47-L66](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compare.py) 是标量随机游走：P⁻=P+qΔt，e=z−x⁻，K=P⁻/(P⁻+R有效)，x=x⁻+Ke，P=(1−K)P⁻。令 w=1/√(1+(e/c)²)，则 R有效=R/w²，与 [WoLF-IMQ 的标量权重形式](https://arxiv.org/pdf/2405.05646#page=4) 一致。默认 σ=0.12 m/s，q=0.18 (m/s)²/s，c=0.55 m/s。固定 c 不随速度、Δt、创新方差或工况变化，不能把 P 直接视作已校准的实际误差界。这不是 IMU 融合器或物理打滑检测器。
 
-**原样复现。** Python 3.14.3，在空目录执行 `python <快照中的 compare.py> --demo`；另用 csv.DictReader 读取固定提交的 [clean.csv:L1-L3](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/clean.csv#L1-L3) 和 [spikes.csv:L1-L3](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/spikes.csv#L1-L3) 全部字段。各 1201 个数据行、1196 对有效，逐字段均相同（不以行尾形式判失败）。分别重算 MAE、RMSE、最近秩 P95 绝对误差、最大绝对误差，单位 m/s。
+**原样复现。** Python 3.14.3，在空目录执行 `python <快照中的 compare.py> --demo`；另用 csv.DictReader 读取固定提交的 [clean.csv:L1-L3](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/clean.csv) 和 [spikes.csv:L1-L3](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/spikes.csv) 全部字段。各 1201 个数据行、1196 对有效，逐字段均相同（不以行尾形式判失败）。分别重算 MAE、RMSE、最近秩 P95 绝对误差、最大绝对误差，单位 m/s。
 
 |算法|clean：MAE / RMSE / P95 / Max|spikes：MAE / RMSE / P95 / Max|
 |---|---|---|
@@ -118,19 +118,19 @@
 
 - 以种子 0…99 替换单一种子，保持同一轨迹、噪声模型、故障时刻与默认参数；先逐条算 RMSE 再取 100 条均值。含异常全段 EMA / KF / 鲁棒 / 三点后向中值再普通 KF 分别 0.1920 / 0.2168 / 0.1806 / 0.1901；恢复段分别 0.5163 / 0.3363 / 0.6626 / 0.4731。100 次恢复段中鲁棒均差于普通 KF。中值法前两次有效点直用原值。这里只改变噪声，并未覆盖其他故障分布。
 - 原脚本按 100 Hz 输入：前 1 s 恒为 4 m/s，t=1 s 突变到 0，首个 ≤0.4 m/s 的时间相对变化点，EMA / KF / 鲁棒为 130 / 60 / 250 ms。换成 0.4 s 线性减至零，三者分别 420 / 390 / 400 ms，原始约 360 ms。阶跃是算法极限试验，不能当实车减速模型。
-- 真值恒零，0.70…0.99 s 无效，1.00 s 首个有效读数误为 4，随后全为零。[compare.py:L41-L55](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/compare.py#L41-L55) 在距上个有效点超过 0.25 s 时全部重置成 4；鲁棒版约 220 ms 才回到 ≤0.4。故障后第一点恰好绕过降权。原演示只有 6.70…6.74 s 五个空点，未覆盖该分支。
+- 真值恒零，0.70…0.99 s 无效，1.00 s 首个有效读数误为 4，随后全为零。[compare.py:L41-L55](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compare.py) 在距上个有效点超过 0.25 s 时全部重置成 4；鲁棒版约 220 ms 才回到 ≤0.4。故障后第一点恰好绕过降权。原演示只有 6.70…6.74 s 五个空点，未覆盖该分支。
 
 **建议。** 离线工具保留，新增覆盖率、连续缺测、分段误差、恢复时间、误报与漏报、时间加权误差；不规则采样按点平均会偏向高频段。缺测应单独标记预测可用期，重获先一致性检查，状态无效时禁止控制；保留原始创新供打滑检测。用独立地速对照，按整场划分训练/验证，比较等响应延迟的 EMA、中值、KF 和鲁棒法。只有在实测离群确有收益且不恶化制动/恢复上限时才升级。
 
 ### 3.7 多雷达与停车空间
 
-[16207-boards-and-obstacles.md:L34-L46](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-boards-and-obstacles.md#L34-L46)、[sensor-options.md:L21-L31](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/sensor-options.md#L21-L31)、[sensor-fusion.md:L3-L9](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/sensor-fusion.md#L3-L9) 把不同设备放到一张表是合理的，但 TFmini-S 是窄束光学测距，VL53L5CX 是分区光学 ToF，LD19 类是单平面扫描，毫米波才是不同射频模态。两种光学设备可能同时受阳光、低反射、玻璃和俯仰影响，不能假设漏检独立并把概率相乘。
+[16207-boards-and-obstacles.md:L34-L46](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md)、[sensor-options.md:L21-L31](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/sensor-options.md)、[sensor-fusion.md:L3-L9](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/sensor-fusion.md) 把不同设备放到一张表是合理的，但 TFmini-S 是窄束光学测距，VL53L5CX 是分区光学 ToF，LD19 类是单平面扫描，毫米波才是不同射频模态。两种光学设备可能同时受阳光、低反射、玻璃和俯仰影响，不能假设漏检独立并把概率相乘。
 
 - [北醒 2° 全角](https://benewake.com/uploadfiles/2025/04/20250430172017105.pdf) 在 2 m 的几何宽度约 6.98 cm。中央与 10° 旁束中心相距 35.3 cm，空隙约 28 cm；三束不等于覆盖整车。假设安装高 6 cm、下俯 2°，中心约 1.72 m 打地；若看下边沿 3°，约 1.15 m 已可能扫地。名义光斑不是必检区。
 - 先用单颗 L5CX 做低速分区提示，目标若是户外前方宽靶，先借窄束实测。比较 A 单开、B 单开、双开与双开但软件单源，区分光学干扰和融合增益。按距离、横向位置、材料、光照、颠簸记录首次可信距离、漏警、每分钟误警、最长盲时和帧龄；整次漏检算失败，不从分位数样本删除。
 - 映射到随时间移动的车体扫掠区，补前悬、转弯、车宽、外参误差与帧龄；远读数不清除可信近障，冲突或过期标未知，已触发限制不自动恢复。TTC 只对已关联目标及正接近速度使用。绕障还须证明侧后净空、轨迹可达和终点可停。只有新增传感器在独立路段减少关键漏检、未恶化时限和误报预算，才值得采用。
 
-**停车表复核。** [16207-boards-and-obstacles.md:L48-L68](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-boards-and-obstacles.md#L48-L68) 的 11 档速度、三列减速度逐项复算，按表内取整无实质算术错误。例：T=0.10 s，M=0.30 m，a=3 m/s² 时，10 / 20 / 40 km/h 分别需 1.86 / 6.00 / 21.99 m。若 20 km/h 时再假设人和提示多耗 0.5 s，已要 8.78 m，超过 [TFmini-S 对低反射率靶标的 7 m 标称值](https://benewake.com/uploadfiles/2025/04/20250430172017105.pdf)。这不是推荐速度，也不是实测。中位通常只能按未知滑行处理；没有实测减速下界，不能倒算安全极速。
+**停车表复核。** [16207-boards-and-obstacles.md:L48-L68](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md) 的 11 档速度、三列减速度逐项复算，按表内取整无实质算术错误。例：T=0.10 s，M=0.30 m，a=3 m/s² 时，10 / 20 / 40 km/h 分别需 1.86 / 6.00 / 21.99 m。若 20 km/h 时再假设人和提示多耗 0.5 s，已要 8.78 m，超过 [TFmini-S 对低反射率靶标的 7 m 标称值](https://benewake.com/uploadfiles/2025/04/20250430172017105.pdf)。这不是推荐速度，也不是实测。中位通常只能按未知滑行处理；没有实测减速下界，不能倒算安全极速。
 
 ## 04　按严重程度排序的风险清单与失效模式分析
 
@@ -138,21 +138,21 @@
 
 |编号 / 等级|位置与触发条件|传播后果与证据判断|最小修改与可证伪验收|
 |---|---|---|---|
-|B1 阻断|[safety.md:L20](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L20)、[16207-upgrade-roadmap.md:L33-L35](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-upgrade-roadmap.md#L33-L35)；原厂断链、接收机单独复位，RT 保持|旧脉宽可持续，或断时中位、重连即恢复；手端不知断链。机制高，本车未知。|E1：记录故障、失联全程和恢复；停发、保持或回中分别判读。未显式重新授权前任何正驱均失败。|
-|B2 阻断|[16207-oem-tx-paths.md:L97-L102](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-paths.md#L97-L102)；Xbox 断电、BLE 在线但报告停止或缓存被反复读取|发射板仍在线，合法旧油门被无限转发。手柄恒定时的报告规律未测。高。|E2：只用新到达且属于当前会话的有效报告刷新时限；静置、恒按、冻结都测。若无法区分恒按与冻结，不能持续放行。|
-|B3 阻断|[16207-oem-tx-paths.md:L80-L92](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-paths.md#L80-L92)、[safety.md:L18-L19](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L18-L19)；手持 ESP32 挂死、DAC 保持最后值、总线写失败|DAC 在主控消失后仍可能有电；I²C ACK 只证明通信，不证明模拟量正确。高。|E4：独立时基清硬件锁存、断开运行源；测选择器后原板节点和 CH2，不只看 DAC 寄存器。强制保留末值仍须撤驱。|
-|B4 阻断|[safety.md:L7-L10](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L7-L10)；看门狗被后台任务或按正确节拍但错误的算法喂狗|定时正确、数值错误可同时成立；若期望与回读均由同一错误指令生成，比较必然通过。高。|E4：冻结输入、保持心跳、保持“合法”正驱。独立观察请求/许可与最终输出；没有第二信息源时注明不能检出，并有独立撤权途径，否则不批准。|
-|B5 阻断|[16207-oem-tx-paths.md:L85-L92](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-paths.md#L85-L92)；选择器卡在运行侧、输出短接、参考中位开路、EN 浮动|看门狗和急停即便都清了同一个锁存，也可能都无法撤销油门。共用 SEL 还可能同时失去方向。高。|E3/E4：假负载验证高阻、卡通和失电；优先固有中位偏置，第二截断路径不得依赖同一开关。开路偏移超出无驱区即退回设计。|
-|B6 阻断|[wiring.md:L3-L5](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/wiring.md#L3-L5)、[wiring.md:L16](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/wiring.md#L16)；舵机峰值、电池内阻、稳压跌落、USB 或信号线反向供电|接收机、监控和主控可能共复位或半上电；逻辑复位未必使 ESC 断能。高。|E5：分别断每个电源域，测关断轨残压、反向电流、输入电平及复位序列。未供电引脚超限、异常脉冲或锁存恢复均拒绝。|
-|B7 阻断|[0004-control-state-machine.md:L11-L19](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/adr/0004-control-state-machine.md#L11-L19)、[safety.md:L10-L23](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L10-L23)；重启时扳机或解锁键一直按住，队列有旧事件|电平式解锁、沿用旧会话或复位释放瞬态可意外起步。高。|每个独立端复位均作废授权，优先异步清锁。E1/E2/E4/E5：打乱上电次序并保持输入，必须先释放、稳定回中、再产生新的确认边沿。|
-|B8 阻断|[16207-oem-tx-paths.md:L99-L101](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-paths.md#L99-L101)、[16207-boards-and-obstacles.md:L25-L28](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-boards-and-obstacles.md#L25-L28)；中位只滑行、LT 静止倒车、连续刹车二次触发|“撤正驱”仍可能倒车或冲出安全界；未测电调状态。高。|E1 先识别请求；后续受约束动力台架验证前进、滑行、刹车、回中再推、倒车和失联矩阵。未通过不自动发反向脉冲。|
-|B9 接管阻断|[wiring.md:L5-L14](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/wiring.md#L5-L14)、[safety.md:L21](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L21)；S3 死机而 PWM 外设仍持续错误输出|脉宽合法不代表更新。CH1 锁死可甩尾；CH2 若从限油直通原全油门会突然加速。高。|只读期物理不接输出；介入前 E4 模拟持续 PWM，外部超时兜底。CH1 只回可信原路，CH2 独立撤权锁止，不用同一回退策略。|
-|H1 高|[16207-boards-and-obstacles.md:L13](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-boards-and-obstacles.md#L13)、[wiring.md:L5](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/wiring.md#L5)；切换两路异相 PWM 或旁听支路短路|可拼出一个超长/残缺脉冲；高阻旁听器损坏仍能拉低原信号。高。|限流、失电高阻并验边沿；两路安全低相窗口切换或重新按完整帧输出。扫全相位与卡高故障，测舵机端而非 SEL。|
-|H2 高|[sensor-fusion.md:L5-L9](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/sensor-fusion.md#L5-L9)、[vehicle-control.md:L5-L7](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/vehicle-control.md#L5-L7)；IMU 饱和、雷达冻结、重复值、总线卡住或误判|新收包时间掩盖旧测量；振动可伪造偏航，强光可同时致盲。高。|E5：冻结“看似合理”的值，另测饱和与超时。核对源时钟、FIFO、状态与跨源一致性；不以相同值直接判死。退出稳向，近障未知不清限。|
-|H3 高|[16207-upgrade-roadmap.md:L19-L21](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-upgrade-roadmap.md#L19-L21)、[16207-oem-tx-paths.md:L115](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-paths.md#L115)；BLE、ESP-NOW、原控并发，遮挡、图传冻结或重启|同频竞争、近场阻塞、供电噪声形成共因；显示最后一帧不等于车辆停止。高，程度待测。|E5：分组对照丢帧串、尾延迟、有效距离和画面龄。遥测拥塞先丢遥测，视频不可用时靠目视安全停车；不得仅靠画面驾驶。|
-|M1 中|[compute-budget.md:L7-L18](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/compute-budget.md#L7-L18)、[wiring.md:L7-L16](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/wiring.md#L7-L16)；传感器超预算、GPIO 未预留|平均负载不大也会丢期限；看门狗、急停、方向编码没有完整资源表。高。|冻结引脚/总线/DMA/中断分配、ODR 和失电默认状态，实测最大抖动、栈余量和溢出。|
-|M2 中|[compare.py:L41-L66](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/compare.py#L41-L66)、[sensor-options.md:L14-L32](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/sensor-options.md#L14-L32)；按整体 RMSE 或器件数量选型|恢复长尾和共同盲区被平均值隐藏。复算置信高。|保留事件级误差，先证明单源不足，再做受控增量选型。|
-|M3 中|[0006-mjx-16207-first-car.md:L3-L5](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/adr/0006-mjx-16207-first-car.md#L3-L5)、[hardware-comparison.md:L3](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/hardware-comparison.md#L3)；历史说明优先级冲突|下一位实现者可能按旧状态机自动解锁。文本置信高。|在新的规范索引中列明已作废条款及放行负责人，历史记录不必删除。|
+|B1 阻断|[safety.md:L20](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md)、[16207-upgrade-roadmap.md:L33-L35](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-upgrade-roadmap.md)；原厂断链、接收机单独复位，RT 保持|旧脉宽可持续，或断时中位、重连即恢复；手端不知断链。机制高，本车未知。|E1：记录故障、失联全程和恢复；停发、保持或回中分别判读。未显式重新授权前任何正驱均失败。|
+|B2 阻断|[16207-oem-tx-paths.md:L97-L102](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)；Xbox 断电、BLE 在线但报告停止或缓存被反复读取|发射板仍在线，合法旧油门被无限转发。手柄恒定时的报告规律未测。高。|E2：只用新到达且属于当前会话的有效报告刷新时限；静置、恒按、冻结都测。若无法区分恒按与冻结，不能持续放行。|
+|B3 阻断|[16207-oem-tx-paths.md:L80-L92](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)、[safety.md:L18-L19](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md)；手持 ESP32 挂死、DAC 保持最后值、总线写失败|DAC 在主控消失后仍可能有电；I²C ACK 只证明通信，不证明模拟量正确。高。|E4：独立时基清硬件锁存、断开运行源；测选择器后原板节点和 CH2，不只看 DAC 寄存器。强制保留末值仍须撤驱。|
+|B4 阻断|[safety.md:L7-L10](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md)；看门狗被后台任务或按正确节拍但错误的算法喂狗|定时正确、数值错误可同时成立；若期望与回读均由同一错误指令生成，比较必然通过。高。|E4：冻结输入、保持心跳、保持“合法”正驱。独立观察请求/许可与最终输出；没有第二信息源时注明不能检出，并有独立撤权途径，否则不批准。|
+|B5 阻断|[16207-oem-tx-paths.md:L85-L92](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)；选择器卡在运行侧、输出短接、参考中位开路、EN 浮动|看门狗和急停即便都清了同一个锁存，也可能都无法撤销油门。共用 SEL 还可能同时失去方向。高。|E3/E4：假负载验证高阻、卡通和失电；优先固有中位偏置，第二截断路径不得依赖同一开关。开路偏移超出无驱区即退回设计。|
+|B6 阻断|[wiring.md:L3-L5](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/wiring.md)、[wiring.md:L16](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/wiring.md)；舵机峰值、电池内阻、稳压跌落、USB 或信号线反向供电|接收机、监控和主控可能共复位或半上电；逻辑复位未必使 ESC 断能。高。|E5：分别断每个电源域，测关断轨残压、反向电流、输入电平及复位序列。未供电引脚超限、异常脉冲或锁存恢复均拒绝。|
+|B7 阻断|[0004-control-state-machine.md:L11-L19](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0004-control-state-machine.md)、[safety.md:L10-L23](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md)；重启时扳机或解锁键一直按住，队列有旧事件|电平式解锁、沿用旧会话或复位释放瞬态可意外起步。高。|每个独立端复位均作废授权，优先异步清锁。E1/E2/E4/E5：打乱上电次序并保持输入，必须先释放、稳定回中、再产生新的确认边沿。|
+|B8 阻断|[16207-oem-tx-paths.md:L99-L101](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)、[16207-boards-and-obstacles.md:L25-L28](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md)；中位只滑行、LT 静止倒车、连续刹车二次触发|“撤正驱”仍可能倒车或冲出安全界；未测电调状态。高。|E1 先识别请求；后续受约束动力台架验证前进、滑行、刹车、回中再推、倒车和失联矩阵。未通过不自动发反向脉冲。|
+|B9 接管阻断|[wiring.md:L5-L14](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/wiring.md)、[safety.md:L21](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md)；S3 死机而 PWM 外设仍持续错误输出|脉宽合法不代表更新。CH1 锁死可甩尾；CH2 若从限油直通原全油门会突然加速。高。|只读期物理不接输出；介入前 E4 模拟持续 PWM，外部超时兜底。CH1 只回可信原路，CH2 独立撤权锁止，不用同一回退策略。|
+|H1 高|[16207-boards-and-obstacles.md:L13](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md)、[wiring.md:L5](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/wiring.md)；切换两路异相 PWM 或旁听支路短路|可拼出一个超长/残缺脉冲；高阻旁听器损坏仍能拉低原信号。高。|限流、失电高阻并验边沿；两路安全低相窗口切换或重新按完整帧输出。扫全相位与卡高故障，测舵机端而非 SEL。|
+|H2 高|[sensor-fusion.md:L5-L9](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/sensor-fusion.md)、[vehicle-control.md:L5-L7](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/vehicle-control.md)；IMU 饱和、雷达冻结、重复值、总线卡住或误判|新收包时间掩盖旧测量；振动可伪造偏航，强光可同时致盲。高。|E5：冻结“看似合理”的值，另测饱和与超时。核对源时钟、FIFO、状态与跨源一致性；不以相同值直接判死。退出稳向，近障未知不清限。|
+|H3 高|[16207-upgrade-roadmap.md:L19-L21](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-upgrade-roadmap.md)、[16207-oem-tx-paths.md:L115](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md)；BLE、ESP-NOW、原控并发，遮挡、图传冻结或重启|同频竞争、近场阻塞、供电噪声形成共因；显示最后一帧不等于车辆停止。高，程度待测。|E5：分组对照丢帧串、尾延迟、有效距离和画面龄。遥测拥塞先丢遥测，视频不可用时靠目视安全停车；不得仅靠画面驾驶。|
+|M1 中|[compute-budget.md:L7-L18](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compute-budget.md)、[wiring.md:L7-L16](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/wiring.md)；传感器超预算、GPIO 未预留|平均负载不大也会丢期限；看门狗、急停、方向编码没有完整资源表。高。|冻结引脚/总线/DMA/中断分配、ODR 和失电默认状态，实测最大抖动、栈余量和溢出。|
+|M2 中|[compare.py:L41-L66](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/compare.py)、[sensor-options.md:L14-L32](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/sensor-options.md)；按整体 RMSE 或器件数量选型|恢复长尾和共同盲区被平均值隐藏。复算置信高。|保留事件级误差，先证明单源不足，再做受控增量选型。|
+|M3 中|[0006-mjx-16207-first-car.md:L3-L5](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0006-mjx-16207-first-car.md)、[hardware-comparison.md:L3](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/hardware-comparison.md)；历史说明优先级冲突|下一位实现者可能按旧状态机自动解锁。文本置信高。|在新的规范索引中列明已作废条款及放行负责人，历史记录不必删除。|
 
 ## 05　保护措施是否独立：从最终执行端倒查
 
@@ -160,11 +160,11 @@
 
 |候选措施与出处|真实覆盖范围|仍然共用或看不见的部分|
 |---|---|---|
-|[safety.md:L7-L10](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L7-L10) [TPS3431](https://www.ti.com/lit/ds/symlink/tps3431.pdf) / [TPS3430](https://www.ti.com/lit/ds/symlink/tps3430.pdf)|可用独立时基发现缺失心跳；窗口型还可发现过早心跳。|WDO 低脉冲本身不是永久锁定，启动也有例外。错误逻辑仍可合规喂狗；不能由主控自由屏蔽监控。|
-|[16207-oem-tx-paths.md:L89-L92](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-paths.md#L89-L92) [TMUX1574 真值表](https://www.ti.com/lit/ds/symlink/tmux1574.pdf#page=24)|供电正常且 EN 低时，SEL 低选 A，高选 B。|EN 高为高阻，断电保护也不导通 A。开关一旦卡通，多个清锁来源仍共用同一末端。|
-|[safety.md:L8-L9](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/safety.md#L8-L9) 模拟量/脉宽回读|独立测选择器之后的真实值，可发现断线、错码、卡住及越界。|同一基准漂移、同一算法算错期望、原厂下游失效仍可能漏过；必须定义比较容差和持续时限。|
-|[16207-boards-and-obstacles.md:L13](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-boards-and-obstacles.md#L13) [Pololu 2806](https://www.pololu.com/product/2806) / [MCPWM 单次故障动作](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/mcpwm/mcpwm_operator.html)|前者可切换原路，后者可作为芯片内附加抑制。|选择信号一直合法时无法证明源正确；拉低不是中位。芯片内保护仍共用硅片、电源和配置，不能当第二独立控制器。|
-|[16207-upgrade-roadmap.md:L19-L21](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-upgrade-roadmap.md#L19-L21) 独立视频、遥测|应用不阻塞时，视频掉线不切断控制程序。|电池、地、安装、天线距离、干扰仍可能共因。若让遥测负责安全许可，它就不再是可选遥测，必须单独定级与验证。|
+|[safety.md:L7-L10](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md) [TPS3431](https://www.ti.com/lit/ds/symlink/tps3431.pdf) / [TPS3430](https://www.ti.com/lit/ds/symlink/tps3430.pdf)|可用独立时基发现缺失心跳；窗口型还可发现过早心跳。|WDO 低脉冲本身不是永久锁定，启动也有例外。错误逻辑仍可合规喂狗；不能由主控自由屏蔽监控。|
+|[16207-oem-tx-paths.md:L89-L92](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md) [TMUX1574 真值表](https://www.ti.com/lit/ds/symlink/tmux1574.pdf#page=24)|供电正常且 EN 低时，SEL 低选 A，高选 B。|EN 高为高阻，断电保护也不导通 A。开关一旦卡通，多个清锁来源仍共用同一末端。|
+|[safety.md:L8-L9](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/safety.md) 模拟量/脉宽回读|独立测选择器之后的真实值，可发现断线、错码、卡住及越界。|同一基准漂移、同一算法算错期望、原厂下游失效仍可能漏过；必须定义比较容差和持续时限。|
+|[16207-boards-and-obstacles.md:L13](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-boards-and-obstacles.md) [Pololu 2806](https://www.pololu.com/product/2806) / [MCPWM 单次故障动作](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/mcpwm/mcpwm_operator.html)|前者可切换原路，后者可作为芯片内附加抑制。|选择信号一直合法时无法证明源正确；拉低不是中位。芯片内保护仍共用硅片、电源和配置，不能当第二独立控制器。|
+|[16207-upgrade-roadmap.md:L19-L21](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-upgrade-roadmap.md) 独立视频、遥测|应用不阻塞时，视频掉线不切断控制程序。|电池、地、安装、天线距离、干扰仍可能共因。若让遥测负责安全许可，它就不再是可选遥测，必须单独定级与验证。|
 
 **要求架构设计者补一张“谁能撤销谁”的图。** 对每一危险输出列：请求来自谁、实际测量点、谁拥有最终使能、失电态、何时撤权、谁可重新授权。对授权节点分别假定卡高、断线、无时钟、欠压；若任一反例仍能维持危险输出，就必须减少权限、加独立隔离或缩小适用范围。
 
@@ -186,13 +186,13 @@
 
 **我的选择顺序：** 若原车断链和恢复均安全，A 最省拆改；原控不合格而距离短，优先实测 B；需要远一些的稳定目视范围再评 C。若为了保住 A 必须再造一整套安全无线链路，A 已不再最简单。T22、X6FG 解决的是不同的操纵/遥测需求，不能自然满足 Xbox 唯一输入。
 
-**ELRS 不是安全证明。** [官方原生 PWM 文档](https://www.expresslrs.org/hardware/pwm-receivers/) 给出的失效条件是 LQ 降为零或 1 秒未收有效通道包，取先发生者；输出映射和默认值需复核，不能断言总等 1 秒或必定满足本车预算。初始无脉冲、预设中位、有效会话、新鲜 Xbox 报告四者不同。若采用串行接收，另测所选固件的串行失联语义，不能照抄 PWM 文档。与 [0003-elrs-openipc.md:L27-L31](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/adr/0003-elrs-openipc.md#L27-L31) 的四电机旧控制层完全解耦。
+**ELRS 不是安全证明。** [官方原生 PWM 文档](https://www.expresslrs.org/hardware/pwm-receivers/) 给出的失效条件是 LQ 降为零或 1 秒未收有效通道包，取先发生者；输出映射和默认值需复核，不能断言总等 1 秒或必定满足本车预算。初始无脉冲、预设中位、有效会话、新鲜 Xbox 报告四者不同。若采用串行接收，另测所选固件的串行失联语义，不能照抄 PWM 文档。与 [0003-elrs-openipc.md:L27-L31](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/adr/0003-elrs-openipc.md) 的四电机旧控制层完全解耦。
 
 ### 6.2 原厂模拟输入有没有更好的做法？
 
 有。相较于“开关有电才会选中位”，我更愿意先验证**原板侧一直存在无源中位偏置，运行时才接入受限的驱动源**。它改善高阻和掉电情形，但不是通用接线图，不能解决短路卡通。
 
-1. [16207-oem-tx-paths.md:L62-L76](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-paths.md#L62-L76) 的判型先于选芯片。固定微调并记录档位、电池与方向，断电量阻，离车同时看 L、H、W 电压和波形，按有效采样窗求 r=(W−L)/(H−L)。确认单调、参考是否漂移、负载下源阻抗、采样建立和中位回差。RW3 是微调，不等于主扳机；RW1 编号待核。
+1. [16207-oem-tx-paths.md:L62-L76](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-paths.md) 的判型先于选芯片。固定微调并记录档位、电池与方向，断电量阻，离车同时看 L、H、W 电压和波形，按有效采样窗求 r=(W−L)/(H−L)。确认单调、参考是否漂移、负载下源阻抗、采样建立和中位回差。RW3 是微调，不等于主扳机；RW1 编号待核。
 2. 若确认为稳定分压，隔开原滑臂，在原板采样侧保留由原参考产生的实测中位 C，等效电阻 R₀；受控驱动源 Vd 经等效串阻 Rs 和失效断开的通路注入。同地、静态、高阻采样近似下 W=(C·Rs+Vd·R₀)/(R₀+Rs)。断开回 C；接通可达跨度被 R₀/(R₀+Rs) 缩小。先求端点余量与故障电流，再验采样瞬态、断线、温漂和开关泄漏。若新分压与原电位器并存会改变负载，不能假定不影响参考。
 3. 若 C 落在实测无驱窗口 [N低,N高] 内，要求 min(C−N低,N高−C) 大于参考、负载、量化、测量不确定度、热漂移与切换误差的保守合计。分别测两档及电源上下界。不能用“均值在中间”代替最差余量。若参考扫描、极性翻转、输入不能隔离或保护后跨度不够，放弃这个偏置方案。
 4. 固定参考且量程适合，先用[经典 ESP32 的 GPIO25/26 双 8 位 DAC](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/dac.html) 在假负载验证转向。0.6 V/3.3 V 的假设仅约 46 个理想间隔，12 位约 745；实际有效台阶由整条链路最差环节决定。若确有量化瓶颈再选 [MCP4728](https://www.microchip.com/en-us/product/MCP4728)，运行不写非易失油门值；核实 LDAC、上拉、输出建立与回读。
@@ -235,7 +235,7 @@
 
 ### E3　T3B 比例、扫描与中位容差
 
-原车断动力，完成 [16207-oem-tx-measurements.csv:L1-L49](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-oem-tx-measurements.csv#L1-L49) 的 48 行，附两档、微调、参考端与滑臂同步波形，另测电池变化与两侧回位。先无侵入测量，再在等效负载模拟供电缺失、切换高阻与中位源开路；只有验证后才单路接转向。记录实际原板输入及接收端输出，求最小可重复台阶与无驱窗口。
+原车断动力，完成 [16207-oem-tx-measurements.csv:L1-L49](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-oem-tx-measurements.csv) 的 48 行，附两档、微调、参考端与滑臂同步波形，另测电池变化与两侧回位。先无侵入测量，再在等效负载模拟供电缺失、切换高阻与中位源开路；只有验证后才单路接转向。记录实际原板输入及接收端输出，求最小可重复台阶与无驱窗口。
 
 判据：中位最差误差小于剩余边界，输入单调且无削顶、切换无越界。发现扫描、参考不稳、未知负电位或源阻抗不匹配就停止固定 DAC 路线；不能由空表直接定料。
 
@@ -257,7 +257,7 @@
 
 ### 10.1 对仓库九项书目的独立核查
 
-依据 [literature.md:L5-L17](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/literature.md#L5-L17) 和 [references.md:L1-L107](https://github.com/Shengxuan2513/rc-car/blob/60ec9e6c6fd16b3054ac45f1584219d3ab17da6d/docs/16207-research/references.md#L1-L107) 分辨来源层次。下列核查只说明可借鉴的方法，不使任何本车项目自动通过。
+依据 [literature.md:L5-L17](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/literature.md) 和 [references.md:L1-L107](https://github.com/Shengxuan2513/embodied-car/blob/main/docs/16207-research/references.md) 分辨来源层次。下列核查只说明可借鉴的方法，不使任何本车项目自动通过。
 
 |研究入口|本次核查及对本车的影响|
 |---|---|

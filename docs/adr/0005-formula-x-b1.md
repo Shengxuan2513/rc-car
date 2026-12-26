@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: docs/adr/0006-mjx-16207-first-car.md
+evidence: unverified
+updated: 2026-12-22
+---
+
 # ADR-0005：Formula X 采用 B1
 
 2026-12-16 · 方案已采用，具体母车待验，尚未实测。

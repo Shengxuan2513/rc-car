@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: docs/adr/0008-link-gates.md
+evidence: unverified
+updated: 2026-12-22
+---
+
 # ADR-0003　ELRS 遥控与 OpenIPC 独立图传
 
 2026-12-15 · 提议，待接口验证和样机测试

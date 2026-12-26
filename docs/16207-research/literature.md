@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: reference
+updated: 2026-12-22
+---
+
 # 九份研究资料｜书目补录与阅读笔记
 
 按下文编号列第一作者等。期刊 DOI 和预印本标识分列；只引用来源，不再分发订阅全文。L3、L6 核过 IEEE 正文，其余依据公开文本或摘要，均非本车测试。

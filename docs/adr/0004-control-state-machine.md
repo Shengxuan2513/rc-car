@@ -1,3 +1,10 @@
+---
+status: reference
+superseded_by: docs/16207-research/safety.md
+evidence: unverified
+updated: 2026-12-22
+---
+
 # ADR-0004：首车控制状态机与验收计划
 
 状态：提议，尚未实测。不替代 ADR-0001～0003。

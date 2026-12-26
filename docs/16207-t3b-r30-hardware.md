@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: partial
+updated: 2026-12-22
+---
+
 # MJX 16207：T3B 枪控与 R30 接收机调研
 
 状态：拆枪控前原车试跑正常（车主确认），车端未拆。枪控已开壳，具体板版及电气参数待核实。

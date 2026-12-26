@@ -1,3 +1,10 @@
+---
+status: active
+superseded_by: none
+evidence: unverified
+updated: 2026-12-22
+---
+
 # 失效保护｜未通过，不允许带动力落地
 
 > 更新：[ADR-0008](../adr/0008-link-gates.md) 优先。下文原厂链路为条件分支，不是选型或放行决定。
